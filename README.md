@@ -19,6 +19,18 @@ By the end of this lab, you should have a fully relational database and be
 able to serialize complex, nested relationships between customers, items, 
 and reviews without errors.
 
+## Implemented functionality
+
+The server models customers' reviews of items with a `Review` record linking
+both models. `Customer.items` and `Item.customers` provide association-proxy
+access through reviews. `CustomerSchema`, `ItemSchema`, and `ReviewSchema`
+serialize model fields and nested relationships while excluding foreign keys
+and pruning nested fields that would otherwise recurse.
+
+For example, `CustomerSchema().dump(customer)` includes the customer's reviews
+and reviewed items; nested representations are kept finite by excluding
+relationships at the appropriate nesting level.
+
 ## Tools & Resources
 
 - [GitHub Repo](https://github.com/learn-co-curriculum/flask-sqlalchemy-serialization-lab)
